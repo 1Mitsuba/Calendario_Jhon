@@ -1,0 +1,11 @@
+Fotos para el calendario
+
+Para agregar imágenes, guarda una foto con el nombre indicado y actualiza la página:
+- dia-03.jpg: imagen de algo de tu día
+- dia-13.jpg: una foto o lugar que quieras compartir
+- dia-16.jpg: foto de una tarjeta hecha por ti
+- dia-20.jpg: imagen de un recuerdo
+- dia-25.jpg: foto o portada del regalo final
+
+Puedes cambiar .jpg por .png, pero actualiza también el nombre en regalos.js.
+Las fotos se mostrarán dentro de la sorpresa correspondiente. Las imágenes son opcionales.
