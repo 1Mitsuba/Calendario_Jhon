@@ -12,6 +12,24 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <section id="loginGate" class="login-gate" aria-labelledby="loginTitle">
+    <div class="login-card">
+      <div class="login-decor" aria-hidden="true"><span>✦</span><span>⚽</span><span>✳</span></div>
+      <p class="eyebrow">UNA SORPRESA TE ESPERA</p>
+      <h1 id="loginTitle">Hola, <em>Jhon</em></h1>
+      <p class="login-copy">Hay un calendario preparado especialmente para ti. Ingresa tus datos para abrirlo.</p>
+      <form id="loginForm" class="login-form">
+        <label for="loginName">Tu nombre</label>
+        <input id="loginName" name="username" type="text" placeholder="Nombre" autocomplete="username" required>
+        <label for="loginPassword">La fecha especial</label>
+        <input id="loginPassword" name="password" type="password" placeholder="DD/MM/AAAA" autocomplete="current-password" required>
+        <button type="submit" class="login-button">Entrar al calendario</button>
+        <p id="loginError" class="login-error" role="alert" aria-live="polite"></p>
+      </form>
+      <p class="login-footnote">Un pequeño detalle navideño, hecho con cariño <span aria-hidden="true">♥</span></p>
+    </div>
+  </section>
+  <div id="calendarApp" hidden>
   <div class="snow" aria-hidden="true"></div>
   <header class="hero">
     <div class="topline"><span class="holly" aria-hidden="true">✳</span> DICIEMBRE · UNA SORPRESA A LA VEZ <span class="holly" aria-hidden="true">✳</span></div>
@@ -51,6 +69,7 @@
     <a id="giftLink" class="gift-link" target="_blank" rel="noreferrer" hidden></a>
     <button class="modal-done" id="doneDialog">Guardar este momentito</button>
   </dialog>
+  </div>
   <script src="regalos.js"></script>
   <script src="app.js"></script>
 </body>

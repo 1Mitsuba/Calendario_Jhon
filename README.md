@@ -2,6 +2,8 @@
 
 Calendario de Adviento interactivo del 1 al 25 de diciembre. Es una página estática: no necesita instalar nada.
 
+Al entrar, pide el nombre `Jhon` y la fecha especial que elegiste. La pantalla es solo una sorpresa visual: al funcionar completamente en el navegador, la clave se puede encontrar en el código y no protege el contenido de verdad.
+
 ## Verlo en tu computadora
 
 Abre `index.html` en un navegador. Para revisar todas las ventanitas antes de diciembre, añade `?preview` al final de la dirección, por ejemplo `index.html?preview`.
@@ -19,4 +21,4 @@ Abre `index.html` en un navegador. Para revisar todas las ventanitas antes de di
 3. En **Settings → Pages**, elige **Deploy from a branch**, la rama `main` y la carpeta `/ (root)`, y guarda.
 4. GitHub mostrará el enlace público del sitio en esa misma sección cuando termine la publicación.
 
-El enlace será público para quien lo tenga. Antes de subirlo, revisa que hayas agregado solo las fotos y los datos que sí quieres compartir.
+El repositorio indicado es público y el enlace de Pages también podrá verlo cualquier persona. Antes de subirlo, revisa que hayas agregado solo las fotos y los datos que sí quieres compartir; la clave y la fecha se pueden consultar en el código público.

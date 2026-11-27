@@ -5,6 +5,32 @@ const today = new Date();
 const todayMonth = today.getMonth();
 const todayDate = today.getDate();
 
+const loginForm = document.querySelector("#loginForm");
+const loginGate = document.querySelector("#loginGate");
+const calendarApp = document.querySelector("#calendarApp");
+const loginError = document.querySelector("#loginError");
+const loginSessionKey = "calendarioJhonAutorizado";
+
+function showCalendar() {
+  loginGate.hidden = true;
+  calendarApp.hidden = false;
+}
+
+if (sessionStorage.getItem(loginSessionKey) === "yes") showCalendar();
+
+loginForm.addEventListener("submit", event => {
+  event.preventDefault();
+  const name = document.querySelector("#loginName").value.trim().toLocaleLowerCase("es");
+  const password = document.querySelector("#loginPassword").value.trim();
+  if (name === "jhon" && password === "05/11/2026") {
+    sessionStorage.setItem(loginSessionKey, "yes");
+    loginError.textContent = "";
+    showCalendar();
+    return;
+  }
+  loginError.textContent = "El nombre o la fecha no coinciden. Inténtalo otra vez.";
+});
+
 function canOpen(day) {
   if (previewMode) return true;
   if (todayMonth < 11) return false;
