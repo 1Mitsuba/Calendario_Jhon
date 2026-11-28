@@ -64,6 +64,13 @@ h1 em { color: var(--gold); font-weight: 500; }
 .section-heading h2 { font-size: clamp(2rem, 4.8vw, 3.2rem); margin: 0; }
 .legend { color: var(--muted); font-size: .85rem; display: flex; align-items: center; gap: 9px; margin: 0 0 5px; }
 .legend-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 12px rgba(241,199,119,.7); }
+.review-panel { max-width: 920px; margin: 0 auto 32px; padding: 24px 28px; border: 1px solid rgba(241,199,119,.38); border-radius: 16px; background: rgba(6,24,21,.68); }
+.review-panel h2 { margin: 0 0 10px; font-size: 1.8rem; }
+.review-panel > p:not(.eyebrow) { color: var(--muted); line-height: 1.6; }
+.review-count { color: var(--gold) !important; font-weight: 700; }
+.review-panel ul { margin-bottom: 0; color: var(--cream); line-height: 1.8; }
+.day-card.review-pending { border-color: rgba(241,199,119,.55); }
+.day-card.review-pending .day-number { color: #ffe2a0; }
 .day-grid { max-width: 920px; margin: auto; display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 13px; }
 .day-card { position: relative; aspect-ratio: 1 / .82; overflow: hidden; border: 1px solid rgba(233,233,207,.15); border-radius: 15px; background: linear-gradient(145deg,rgba(32,79,64,.88),rgba(14,43,37,.94)); color: var(--cream); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; cursor: pointer; transition: transform .2s ease,border-color .2s ease,box-shadow .2s ease; }
 .day-card::after { content: ""; width: 68px; height: 68px; border: 1px solid rgba(241,199,119,.12); border-radius: 50%; position: absolute; right: -27px; top: -27px; }

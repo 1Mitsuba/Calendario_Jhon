@@ -1,6 +1,6 @@
 const grid = document.querySelector("#dayGrid");
 const dialog = document.querySelector("#giftDialog");
-const previewMode = new URLSearchParams(location.search).has("preview");
+const previewMode = false;
 const today = new Date();
 const todayMonth = today.getMonth();
 const todayDate = today.getDate();
@@ -10,36 +10,55 @@ const loginGate = document.querySelector("#loginGate");
 const calendarApp = document.querySelector("#calendarApp");
 const loginError = document.querySelector("#loginError");
 const loginSessionKey = "calendarioJhonAutorizado";
+let wendyReviewMode = false;
 
-function showCalendar() {
+function showCalendar(isWendyReview = false) {
+  wendyReviewMode = isWendyReview;
   loginGate.hidden = true;
   calendarApp.hidden = false;
+  const reviewPanel = document.querySelector("#wendyReviewPanel");
+  reviewPanel.hidden = !wendyReviewMode;
+  dateCopy();
+  buildCalendar();
+  if (wendyReviewMode) fillReviewPanel();
 }
 
-if (sessionStorage.getItem(loginSessionKey) === "yes") showCalendar();
+const savedLogin = sessionStorage.getItem(loginSessionKey);
+if (savedLogin === "wendy") showCalendar(true);
+else if (savedLogin === "yes" || savedLogin === "jhon") showCalendar();
 
 loginForm.addEventListener("submit", event => {
   event.preventDefault();
   const name = document.querySelector("#loginName").value.trim().toLocaleLowerCase("es");
   const password = document.querySelector("#loginPassword").value.trim();
-  if (name === "jhon" && password === "05/11/2026") {
-    sessionStorage.setItem(loginSessionKey, "yes");
+  const isJhon = name === "jhon";
+  const isWendy = name === "wendy";
+  if ((isJhon || isWendy) && password === "05/11/2026") {
+    sessionStorage.setItem(loginSessionKey, isWendy ? "wendy" : "jhon");
     loginError.textContent = "";
-    showCalendar();
+    showCalendar(isWendy);
     return;
   }
   loginError.textContent = "El nombre o la fecha no coinciden. Inténtalo otra vez.";
 });
 
-function canOpen(day) {
+function canOpenForJhon(day) {
   if (previewMode) return true;
   if (todayMonth < 11) return false;
   if (todayMonth > 11) return true;
   return day <= todayDate;
 }
 
+function canOpen(day) {
+  return wendyReviewMode || canOpenForJhon(day);
+}
+
 function dateCopy() {
   const label = document.querySelector("#countdownText");
+  if (wendyReviewMode) {
+    label.textContent = "Vista de Wendy: todos los regalos están abiertos para revisar";
+    return;
+  }
   if (todayMonth === 11 && todayDate <= 25) {
     const remaining = 25 - todayDate;
     label.textContent = remaining === 0 ? "Hoy es el día de la sorpresa grande 🎄" : `Faltan ${remaining} día${remaining === 1 ? "" : "s"} para Navidad`;
@@ -47,6 +66,41 @@ function dateCopy() {
     label.textContent = "¡Feliz Navidad! Todas las ventanitas están listas para ti";
   }
   if (previewMode) label.textContent = "Vista previa: todas las sorpresas están abiertas";
+}
+
+function imageLoads(source) {
+  return new Promise(resolve => {
+    const image = new Image();
+    image.onload = () => resolve(true);
+    image.onerror = () => resolve(false);
+    image.src = source;
+  });
+}
+
+async function fillReviewPanel() {
+  const count = document.querySelector("#reviewPendingCount");
+  const list = document.querySelector("#reviewPendingList");
+  const pending = [];
+
+  for (const [index, gift] of window.regalos.entries()) {
+    const day = index + 1;
+    if (gift.image && !(await imageLoads(gift.image))) {
+      pending.push(`Día ${day}: falta agregar la foto (${gift.image}).`);
+    }
+    if (Object.prototype.hasOwnProperty.call(gift, "link") && !gift.link) {
+      pending.push(`Día ${day}: falta agregar el enlace.`);
+    }
+  }
+
+  count.textContent = pending.length
+    ? `Hay ${pending.length} elementos por completar.`
+    : "No encontré fotos o enlaces marcados como pendientes.";
+  list.replaceChildren();
+  pending.forEach(item => {
+    const row = document.createElement("li");
+    row.textContent = item;
+    list.append(row);
+  });
 }
 
 function openGift(day) {
@@ -75,12 +129,15 @@ function buildCalendar() {
   window.regalos.forEach((gift, index) => {
     const day = index + 1;
     const locked = !canOpen(day);
+    const pendingForJhon = !canOpenForJhon(day);
     const button = document.createElement("button");
-    button.className = `day-card${locked ? " locked" : " available"}${gift.featured ? " final-day" : ""}`;
+    button.className = `day-card${locked ? " locked" : " available"}${wendyReviewMode && pendingForJhon ? " review-pending" : ""}${gift.featured ? " final-day" : ""}`;
+    if (wendyReviewMode) button.title = pendingForJhon ? "Abierto para revisar; todavía pendiente para Jhon" : "Abierto para revisar";
     button.type = "button";
     button.disabled = locked;
     button.setAttribute("aria-label", locked ? `Día ${day}, todavía cerrado` : `Abrir sorpresa del día ${day}: ${gift.title}`);
     button.innerHTML = `<span class="day-number">${String(day).padStart(2, "0")}</span><span class="day-symbol" aria-hidden="true">${locked ? "✦" : gift.icon || "✧"}</span><span class="day-label">${gift.featured ? "Navidad" : locked ? "Misterio" : "Abrir"}</span>`;
+    if (wendyReviewMode) button.querySelector(".day-label").textContent = pendingForJhon ? "Pendiente" : "Ya abierto";
     button.addEventListener("click", () => openGift(day));
     grid.append(button);
   });
@@ -90,4 +147,3 @@ document.querySelector("#closeDialog").addEventListener("click", () => dialog.cl
 document.querySelector("#doneDialog").addEventListener("click", () => dialog.close());
 dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
 dateCopy();
-buildCalendar();
