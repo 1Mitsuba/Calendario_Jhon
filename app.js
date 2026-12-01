@@ -55,12 +55,23 @@ document.querySelector("#openGiftButton").addEventListener("click", event => {
   const button = event.currentTarget;
   if (button.classList.contains("opening")) return;
   button.classList.add("opening");
+  button.disabled = true;
   button.setAttribute("aria-label", "El regalo se está abriendo");
   document.querySelector("#introHint").textContent = "¡Una sorpresa navideña para ti!";
-  document.querySelector("#introLive").textContent = "El sobre se está abriendo. Tu calendario aparecerá enseguida.";
+  document.querySelector("#introLive").textContent = "El sobre se está abriendo. Después se abrirán las cortinas para mostrar tu calendario.";
   giftIntro.classList.add("celebrating");
-  const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 350 : 2800;
-  window.setTimeout(() => showCalendar(wendyReviewMode), delay);
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reviewMode = wendyReviewMode;
+  window.setTimeout(() => {
+    showCalendar(reviewMode);
+    const reveal = document.querySelector("#calendarReveal");
+    reveal.hidden = false;
+    window.setTimeout(() => reveal.classList.add("opening"), reducedMotion ? 20 : 450);
+    window.setTimeout(() => {
+      reveal.hidden = true;
+      reveal.classList.remove("opening");
+    }, reducedMotion ? 250 : 2050);
+  }, reducedMotion ? 100 : 700);
 });
 
 function canOpenForJhon(day) {

@@ -224,3 +224,24 @@ footer { color: #766b59; }
   .day-grid { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; }
   .day-card { aspect-ratio: 1 / 1; }
 }
+
+/* Apertura del sobre y cortinas que descubren el calendario desde el centro. */
+.envelope { isolation: isolate; }
+.envelope-letter { z-index: 1; }
+.envelope-front { z-index: 2; transition: opacity .45s ease; }
+.envelope-flap { z-index: 4; backface-visibility: hidden; }
+.envelope-seal { z-index: 5; }
+.envelope-button.opening .envelope-flap { z-index: 1; transform: rotateX(180deg); }
+.envelope-button.opening .envelope-letter { z-index: 3; transform: translateY(-28px); transition: transform .55s .12s ease; }
+.envelope-button.opening .envelope-front { opacity: .88; }
+.calendar-reveal { position: fixed; z-index: 20; inset: 0; overflow: hidden; background: #fbf2e1; }
+.reveal-curtain { position: absolute; top: 0; bottom: 0; width: 50.2%; overflow: hidden; background-color: #fbf2e1; box-shadow: 0 0 32px rgba(77,55,29,.13); transition: transform 1.45s cubic-bezier(.75,0,.2,1); }
+.reveal-curtain::before { content: "🎁　🌟　❄️　🔔　🍬　⭐　🎄　❄️　🌟　🎁　\A ❄️　🔔　🎁　🌟　🎄　🍬　❄️　⭐　🔔　🎁　\A ⭐　🎄　🌟　❄️　🎁　🔔　🍬　❄️　🌟　🎄　\A 🔔　🍬　❄️　⭐　🎁　🌟　🎄　🔔　❄️　🍬　\A 🎄　❄️　🎁　🍬　🔔　⭐　🌟　🎄　🎁　❄️　\A 🌟　🎁　🔔　❄️　🍬　🎄　⭐　🌟　🔔　🎁　\A 🍬　⭐　🎄　🎁　❄️　🌟　🔔　🍬　❄️　⭐　\A 🎁　❄️　🌟　🍬　🎄　⭐　🎁　🔔　🍬　🎄　\A ⭐　🔔　🎄　❄️　🌟　🎁　🍬　❄️　⭐　🔔　\A ❄️　🌟　🎁　🎄　🍬　🔔　⭐　🎁　🌟　❄️　\A 🎄　🎁　🍬　⭐　🔔　❄️　🌟　🎄　🍬　🎁　\A 🌟　🔔　❄️　🎁　⭐　🍬　🎄　🌟　❄️　🔔　\A 🎁　🎄　⭐　🌟　🍬　❄️　🔔　🎁　⭐　🎄　\A 🍬　❄️　🔔　🎄　🌟　⭐　🎁　🍬　🔔　❄️　\A ⭐　🌟　🎁　🔔　🎄　❄️　🍬　⭐　🌟　🎁　\A"; position: absolute; inset: 0; padding: 16px 6px; color: #23483a; font-size: clamp(1.35rem,5.3vw,2.8rem); line-height: clamp(3.1rem,12vw,5.1rem); text-align: center; white-space: pre; }
+.reveal-left { left: 0; transform-origin: left center; border-right: 1px solid rgba(171,144,94,.25); }
+.reveal-right { right: 0; transform-origin: right center; border-left: 1px solid rgba(171,144,94,.25); }
+.calendar-reveal.opening .reveal-left { transform: translateX(-101%); }
+.calendar-reveal.opening .reveal-right { transform: translateX(101%); }
+@media (prefers-reduced-motion: reduce) {
+  .reveal-curtain { transition-duration: .01ms; }
+  .envelope-flap,.envelope-letter,.envelope-front { transition-duration: .01ms; }
+}
