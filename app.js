@@ -7,6 +7,7 @@ const todayDate = today.getDate();
 
 const loginForm = document.querySelector("#loginForm");
 const loginGate = document.querySelector("#loginGate");
+const giftIntro = document.querySelector("#giftIntro");
 const calendarApp = document.querySelector("#calendarApp");
 const loginError = document.querySelector("#loginError");
 const loginSessionKey = "calendarioJhonAutorizado";
@@ -15,6 +16,7 @@ let wendyReviewMode = false;
 function showCalendar(isWendyReview = false) {
   wendyReviewMode = isWendyReview;
   loginGate.hidden = true;
+  giftIntro.hidden = true;
   calendarApp.hidden = false;
   const reviewPanel = document.querySelector("#wendyReviewPanel");
   reviewPanel.hidden = !wendyReviewMode;
@@ -23,9 +25,16 @@ function showCalendar(isWendyReview = false) {
   if (wendyReviewMode) fillReviewPanel();
 }
 
+function showGiftIntro(isWendyReview = false) {
+  wendyReviewMode = isWendyReview;
+  loginGate.hidden = true;
+  giftIntro.hidden = false;
+  calendarApp.hidden = true;
+}
+
 const savedLogin = sessionStorage.getItem(loginSessionKey);
-if (savedLogin === "wendy") showCalendar(true);
-else if (savedLogin === "yes" || savedLogin === "jhon") showCalendar();
+if (savedLogin === "wendy") showGiftIntro(true);
+else if (savedLogin === "yes" || savedLogin === "jhon") showGiftIntro();
 
 loginForm.addEventListener("submit", event => {
   event.preventDefault();
@@ -36,10 +45,22 @@ loginForm.addEventListener("submit", event => {
   if ((isJhon || isWendy) && password === "05/11/2026") {
     sessionStorage.setItem(loginSessionKey, isWendy ? "wendy" : "jhon");
     loginError.textContent = "";
-    showCalendar(isWendy);
+    showGiftIntro(isWendy);
     return;
   }
   loginError.textContent = "El nombre o la fecha no coinciden. Inténtalo otra vez.";
+});
+
+document.querySelector("#openGiftButton").addEventListener("click", event => {
+  const button = event.currentTarget;
+  if (button.classList.contains("opening")) return;
+  button.classList.add("opening");
+  button.setAttribute("aria-label", "El regalo se está abriendo");
+  document.querySelector("#introHint").textContent = "¡Una sorpresa navideña para ti!";
+  document.querySelector("#introLive").textContent = "El sobre se está abriendo. Tu calendario aparecerá enseguida.";
+  giftIntro.classList.add("celebrating");
+  const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 350 : 2800;
+  window.setTimeout(() => showCalendar(wendyReviewMode), delay);
 });
 
 function canOpenForJhon(day) {
