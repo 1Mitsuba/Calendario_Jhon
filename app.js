@@ -78,7 +78,8 @@ function canOpenForJhon(day) {
   if (previewMode) return true;
   if (todayMonth < 11) return false;
   if (todayMonth > 11) return true;
-  return day <= todayDate;
+  const availableThroughToday = todayDate === 1 ? 2 : todayDate;
+  return day <= availableThroughToday;
 }
 
 function canOpen(day) {
