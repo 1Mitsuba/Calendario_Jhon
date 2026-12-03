@@ -241,6 +241,11 @@ footer { color: #766b59; }
 .reveal-right { right: 0; transform-origin: right center; border-left: 1px solid rgba(171,144,94,.25); }
 .calendar-reveal.opening .reveal-left { transform: translateX(-101%); }
 .calendar-reveal.opening .reveal-right { transform: translateX(101%); }
+@media (max-width: 650px) {
+  .gift-dialog { max-height: calc(100svh - 20px); overflow-y: auto; }
+  .photo-slot { min-height: 0; overflow: visible; }
+  .photo-slot img { width: 100%; height: auto; max-height: none; object-fit: contain; border-radius: 12px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .reveal-curtain { transition-duration: .01ms; }
   .envelope-flap,.envelope-letter,.envelope-front { transition-duration: .01ms; }
