@@ -158,12 +158,24 @@ function openGift(day) {
 }
 
 function buildCalendar() {
+  const tileLayouts = {
+    1: "wide", 5: "tall", 7: "wide", 10: "featured", 12: "tall",
+    14: "wide", 16: "wide", 18: "tall", 20: "wide", 23: "wide", 25: "featured"
+  };
+  const decorations = [
+    "🎁", "⚽", "🌧️", "🎵", "✉", "⚽", "♫", "🎮", "❄️", "⚽",
+    "🎀", "☕", "✧", "🎬", "⭐", "♥", "⚽", "⚽", "♡", "❄️",
+    "🎁", "💛", "✦", "🎄", "🎁"
+  ];
+  const soccerDays = new Set([2, 6, 10, 17, 18]);
+
   window.regalos.forEach((gift, index) => {
     const day = index + 1;
     const locked = !canOpen(day);
     const pendingForJhon = !canOpenForJhon(day);
     const button = document.createElement("button");
-    button.className = `day-card${locked ? " locked" : " available"}${wendyReviewMode && pendingForJhon ? " review-pending" : ""}${gift.featured ? " final-day" : ""}`;
+    button.className = `day-card tile-${tileLayouts[day] || "square"}${soccerDays.has(day) ? " soccer-tile" : ""}${locked ? " locked" : " available"}${wendyReviewMode && pendingForJhon ? " review-pending" : ""}${gift.featured ? " final-day" : ""}`;
+    button.dataset.decor = decorations[day - 1];
     if (wendyReviewMode) button.title = pendingForJhon ? "Abierto para revisar; todavía pendiente para Jhon" : "Abierto para revisar";
     button.type = "button";
     button.disabled = locked;
